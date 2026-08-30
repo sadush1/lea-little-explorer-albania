@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEA — Little Explorer of Albania</title>
+<meta name="description" content="Meet Lea, a little flamingo taking children on adventures through Albania's nature, history and stories.">
+<style>
+:root{
+  --pink:#e98ca7; --cream:#fff8ee; --blue:#8fd0e5; --deep:#173f52;
+  --green:#91ad7b; --terra:#c98268; --ink:#24424d; --white:#fff;
+  --shadow:0 18px 50px rgba(30,62,73,.12); --radius:28px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.05;margin:0}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(255,248,238,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(23,63,82,.08)}
+.nav-inner{max-width:1180px;margin:auto;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em}
+.logo-mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--pink);font-size:24px}
+.nav-links{display:flex;gap:24px;font-size:14px;font-weight:650}
+.nav-links a:hover{color:var(--terra)}
+.nav-cta{padding:10px 16px;border-radius:999px;background:var(--deep);color:white;font-weight:700;font-size:14px}
+.hero{padding:140px 24px 70px;overflow:hidden;background:linear-gradient(180deg,#fff8ee 0%,#eef8f5 100%)}
+.hero-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:45px}
+.kicker{display:inline-flex;gap:8px;align-items:center;background:white;border:1px solid rgba(23,63,82,.09);padding:8px 13px;border-radius:999px;font-size:13px;font-weight:750;margin-bottom:18px}
+.kicker span{font-size:17px}
+.hero h1{font-size:clamp(52px,7vw,92px);color:var(--deep);max-width:650px}
+.hero h1 em{color:var(--pink);font-style:normal}
+.hero p{font-size:19px;max-width:590px;color:#526a72;margin:24px 0 30px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:14px 21px;font-weight:800;transition:.2s transform,.2s box-shadow}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(23,63,82,.14)}
+.btn-primary{background:var(--deep);color:white}.btn-secondary{background:white;border:1px solid rgba(23,63,82,.12)}
+.scene{position:relative;min-height:470px;border-radius:42% 42% 24px 24px;background:linear-gradient(#aee0ee 0 48%,#91b777 48% 67%,#e7d5aa 67% 100%);overflow:hidden;box-shadow:var(--shadow)}
+.sun{position:absolute;width:95px;height:95px;border-radius:50%;background:#ffd47c;right:14%;top:10%}
+.mountain{position:absolute;bottom:33%;width:0;height:0;border-left:180px solid transparent;border-right:180px solid transparent;border-bottom:250px solid #718e8d}
+.m1{left:-70px}.m2{left:230px;transform:scale(.8);border-bottom-color:#557c82}.m3{right:-80px;transform:scale(.9);border-bottom-color:#7f9c8d}
+.snow{position:absolute;bottom:calc(33% + 200px);left:82px;width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-bottom:32px solid #fff;opacity:.8}
+.water{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,#83c6d7,#c7e6e5);border-radius:50% 50% 0 0/14% 14% 0 0}
+.lea{position:absolute;left:48%;top:28%;font-size:105px;filter:drop-shadow(0 16px 8px rgba(0,0,0,.12));animation:float 3.8s ease-in-out infinite}
+.cloud{position:absolute;background:white;width:110px;height:35px;border-radius:30px;opacity:.75}.c1{top:18%;left:8%}.c2{top:31%;right:7%;transform:scale(.7)}
+@keyframes float{50%{transform:translateY(-13px) rotate(2deg)}}
+.section{padding:92px 24px}.section-inner{max-width:1180px;margin:auto}
+.center{text-align:center}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:850;color:var(--terra);margin-bottom:13px}
+.section h2{font-size:clamp(38px,5vw,58px);color:var(--deep)}
+.lead{max-width:650px;margin:16px auto 0;color:#63777e;font-size:17px}
+.meet{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+.character-card{background:#f7dfdf;border-radius:42px;min-height:430px;display:grid;place-items:center;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.character-card .big-lea{font-size:210px;filter:drop-shadow(0 18px 10px rgba(0,0,0,.1))}
+.character-card:after{content:"";position:absolute;width:320px;height:130px;background:#d6e9d0;border-radius:50%;bottom:-55px}
+.story{font-size:19px;color:#526a72}.quote{font-family:Georgia,serif;font-size:31px;color:var(--deep);margin:28px 0}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:38px}
+.explore-card{padding:24px;border-radius:24px;background:white;min-height:180px;box-shadow:0 8px 25px rgba(30,62,73,.07);transition:.2s transform}
+.explore-card:hover{transform:translateY(-5px)}.icon{font-size:34px}.explore-card h3{font-size:23px;margin:15px 0 8px}.explore-card p{font-size:14px;color:#687b81;margin:0}
+.book-section{background:#173f52;color:white}.book-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:center}
+.book-cover{max-width:330px;margin:auto;aspect-ratio:3/4;border-radius:8px 18px 18px 8px;background:linear-gradient(145deg,#f6b5c5,#e38da8);padding:30px;box-shadow:18px 22px 0 rgba(0,0,0,.12);position:relative;overflow:hidden}
+.book-cover h3{font-size:35px;color:white}.book-cover .book-lea{font-size:145px;position:absolute;bottom:35px;right:55px}.book-cover .book-land{position:absolute;bottom:0;left:0;right:0;height:28%;background:#8fae7a;border-radius:50% 50% 0 0}
+.book-section .eyebrow{color:#ffd2a9}.book-section p{color:#d9e8ea}.book-section h2{color:white}
+.pill{display:inline-block;padding:8px 12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:999px;margin:5px 4px 0 0;font-size:13px}
+.passport{background:#e9f2ed}.passport-box{margin-top:38px;background:white;border-radius:34px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:35px;box-shadow:var(--shadow)}
+.map{min-height:310px;border-radius:26px;background:#bfe1e4;position:relative;overflow:hidden}
+.map:before{content:"ALBANIA";position:absolute;left:43%;top:45%;font:700 22px Georgia;color:#50757b;transform:rotate(-11deg)}
+.pin{position:absolute;font-size:25px}.p1{left:32%;top:24%}.p2{left:58%;top:33%}.p3{left:39%;top:58%}.p4{left:62%;top:68%}.p5{left:28%;top:72%}
+.stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stamp{border:2px dashed #a6bfb6;border-radius:18px;padding:16px;text-align:center;color:#52716f;font-weight:750}
+.box-section{background:#fff}.explorer-box{margin-top:40px;border-radius:34px;background:#f7efe1;padding:35px;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.box-art{background:#dfece2;border-radius:28px;min-height:330px;display:grid;place-items:center;font-size:140px}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.item{background:white;border-radius:14px;padding:12px;font-size:14px}
+.mission{background:#dcebd7}.mission-inner{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.mission-card{background:white;padding:34px;border-radius:30px;box-shadow:var(--shadow)}
+.audience{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}.aud{background:white;border-radius:26px;padding:28px}.aud h3{font-size:25px;margin:14px 0}.aud p{color:#657980;font-size:14px}
+.newsletter{background:var(--deep);color:white}.newsletter-inner{max-width:800px;margin:auto;text-align:center}.newsletter h2{color:white}.newsletter p{color:#d6e5e8}.form{display:flex;max-width:560px;margin:25px auto 0;background:white;border-radius:999px;padding:6px}.form input{flex:1;border:0;outline:0;padding:0 16px;border-radius:999px;min-width:0}.form button{background:var(--pink);color:white;border:0;border-radius:999px;padding:13px 20px;font-weight:800}
+.footer{padding:45px 24px;background:#102f3d;color:#c8d9dd}.footer-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:25px;align-items:center}.footer small{color:#9db5bb}.footer-links{display:flex;gap:18px;font-size:13px}
+.modal{position:fixed;inset:0;background:rgba(10,31,39,.62);display:none;place-items:center;z-index:50;padding:20px}.modal.open{display:grid}.modal-card{background:var(--cream);max-width:650px;width:100%;border-radius:28px;padding:35px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.3)}.close{position:absolute;right:18px;top:18px;border:0;background:white;border-radius:50%;width:36px;height:36px}
+@media(max-width:900px){.hero-inner,.meet,.book-wrap,.passport-box,.explorer-box,.mission-inner{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.audience{grid-template-columns:1fr}.nav-links{display:none}.hero{padding-top:115px}.scene{min-height:390px}.footer-inner{flex-direction:column;align-items:flex-start}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.hero h1{font-size:55px}.section{padding:68px 18px}.form{border-radius:22px;flex-direction:column;gap:7px;background:transparent}.form input{height:48px}.form button{height:48px}.items{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#top"><span class="logo-mark">🦩</span><span>LEA</span></a>
+    <div class="nav-links">
+      <a href="#world">Explore</a><a href="#books">Books</a><a href="#passport">Passport</a><a href="#mission">Nature</a><a href="#partners">Partners</a>
+    </div>
+    <a class="nav-cta" href="#newsletter">Join the adventure</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div>
+      <div class="kicker"><span>🦩</span> Little Explorer of Albania</div>
+      <h1>Meet Lea.<br><em>Discover Albania.</em></h1>
+      <p>A little flamingo with a big adventure — helping children discover Albania's nature, history, culture and stories.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#world">Explore Lea's world</a>
+        <a class="btn btn-secondary" href="#books">Meet the first book</a>
+      </div>
+    </div>
+    <div class="scene" aria-label="Illustrated Albanian landscape with Lea the flamingo">
+      <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+      <div class="mountain m1"></div><div class="mountain m2"></div><div class="mountain m3"></div>
+      <div class="snow"></div><div class="water"></div><div class="lea">🦩</div>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="lea">
+  <div class="section-inner meet">
+    <div class="character-card"><div class="big-lea">🦩</div></div>
+    <div>
+      <div class="eyebrow">Meet Lea</div>
+      <h2>Hello, little explorer!</h2>
+      <p class="story">I'm Lea. I have pink feathers, curious eyes and a big love for Albania.</p>
+      <p class="quote">“Come with me. There are mountains to climb, rivers to follow, ancient stories to discover and beautiful places waiting to be explored.”</p>
+      <a class="btn btn-primary" href="#books">Start the first adventure</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="world">
+  <div class="section-inner center">
+    <div class="eyebrow">Explore Albania</div>
+    <h2>One country. So many stories.</h2>
+    <p class="lead">Lea turns Albania into a playful journey through nature, history, landscapes and culture.</p>
+    <div class="grid">
+      <div class="explore-card"><div class="icon">🌿</div><h3>Nature</h3><p>Wetlands, forests, rivers and wildlife.</p></div>
+      <div class="explore-card"><div class="icon">🏛️</div><h3>History</h3><p>Ancient cities, castles and stories from long ago.</p></div>
+      <div class="explore-card"><div class="icon">🏔️</div><h3>Mountains</h3><p>Alpine landscapes and animals of the high country.</p></div>
+      <div class="explore-card"><div class="icon">🌊</div><h3>The Sea</h3><p>Blue coastlines, beaches and marine life.</p></div>
+      <div class="explore-card"><div class="icon">❤️</div><h3>Culture</h3><p>Language, traditions, food, music and people.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section book-section" id="books">
+  <div class="section-inner book-wrap">
+    <div class="book-cover">
+      <h3>Lea and the Flamingos of Albania</h3>
+      <div class="book-lea">🦩</div><div class="book-land"></div>
+    </div>
+    <div>
+      <div class="eyebrow">The first adventure</div>
+      <h2>Lea and the Flamingos of Albania</h2>
+      <p>A gentle story about a little flamingo, a beautiful Albanian wetland, and the people who come together to care for nature.</p>
+      <div><span class="pill">Ages 3–8</span><span class="pill">Nature</span><span class="pill">Albania</span><span class="pill">Coming soon</span></div>
+      <div class="actions" style="margin-top:25px"><button class="btn btn-secondary" onclick="openModal()">Read about the book</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="section passport" id="passport">
+  <div class="section-inner">
+    <div class="center"><div class="eyebrow">Coming soon</div><h2>Become an Albania Explorer</h2><p class="lead">A little passport for big adventures. Children collect stamps and stickers as they discover Albania.</p></div>
+    <div class="passport-box">
+      <div class="map">
+        <span class="pin p1">📍</span><span class="pin p2">📍</span><span class="pin p3">📍</span><span class="pin p4">📍</span><span class="pin p5">📍</span>
+      </div>
+      <div><h3 style="font-size:32px;color:var(--deep)">Where will Lea take you?</h3><p>Explore places like Narta, Vjosa, Butrint, Berat, Gjirokastër, Krujë, Shkodër, the Albanian Alps and the Riviera.</p>
+        <div class="stamps">
+          <div class="stamp">🦩<br>Narta</div><div class="stamp">🌊<br>Vjosa</div><div class="stamp">🏛️<br>Butrint</div><div class="stamp">🏰<br>Berat</div><div class="stamp">🏔️<br>Alps</div><div class="stamp">🌊<br>Riviera</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section box-section">
+  <div class="section-inner">
+    <div class="center"><div class="eyebrow">Coming soon</div><h2>One box. A whole country to discover.</h2><p class="lead">The Lea Explorer Box brings stories, activities and an illustrated Albania adventure together.</p></div>
+    <div class="explorer-box">
+      <div class="box-art">🦩</div>
+      <div><h3 style="font-size:34px;color:var(--deep)">Lea's Albania Explorer Box</h3><p>Designed as a special gift for little explorers and families who want to discover Albania together.</p>
+        <div class="items"><div class="item">📚 Storybook</div><div class="item">🎫 Explorer Passport</div><div class="item">🗺️ Illustrated Map</div><div class="item">🎨 Activity Book</div><div class="item">🃏 Discovery Cards</div><div class="item">✨ Stickers</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section mission" id="mission">
+  <div class="section-inner mission-inner">
+    <div><div class="eyebrow">Lea's promise</div><h2>Little explorers can make a big difference.</h2><p class="story">Lea helps children discover that Albania's nature is home to birds, animals, plants and people — and that caring for nature is everyone's responsibility.</p></div>
+    <div class="mission-card"><div style="font-size:50px">🌿 🦩 🌊</div><h3 style="font-size:32px;color:var(--deep)">Explore it. Love it. Protect it.</h3><p>As the brand grows, Lea will support nature education and carefully selected conservation initiatives in Albania. Real partnerships will be announced here when they exist.</p></div>
+  </div>
+</section>
+
+<section class="section" id="partners">
+  <div class="section-inner center">
+    <div class="eyebrow">For grown-ups</div><h2>A first connection with Albania.</h2>
+    <p class="lead">Lea is designed to help children learn geography, nature, history, culture and language without making learning feel like homework.</p>
+    <div class="audience">
+      <div class="aud"><div style="font-size:35px">👨‍👩‍👧</div><h3>For Families</h3><p>Stories and discovery tools for parents, grandparents and children in Albania and around the world.</p></div>
+      <div class="aud"><div style="font-size:35px">🏫</div><h3>For Educators</h3><p>Future classroom packs, activity sheets, maps, nature lessons and bilingual materials.</p></div>
+      <div class="aud"><div style="font-size:35px">🏨</div><h3>For Partners</h3><p>Future hotel, museum, tourism and cultural kits that give little travellers their own Albanian adventure.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section newsletter" id="newsletter">
+  <div class="newsletter-inner">
+    <div class="eyebrow">Join the adventure</div><h2>Be the first to hear from Lea.</h2>
+    <p>New stories, activities and Albanian adventures are on the way.</p>
+    <form class="form" onsubmit="subscribe(event)"><input id="email" type="email" placeholder="Your email address" required><button>Join Lea</button></form>
+    <div id="thanks" style="margin-top:15px;display:none">🦩 Thank you! Lea will be in touch when the adventure begins.</div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner"><div><div class="logo"><span class="logo-mark">🦩</span><span>LEA — Little Explorer of Albania</span></div><small>Discover Albania. Love Nature. Explore the Story.</small></div>
+  <div class="footer-links"><a href="#books">Books</a><a href="#passport">Passport</a><a href="#mission">Nature</a><a href="#partners">Partners</a></div></div>
+</footer>
+
+<div class="modal" id="modal"><div class="modal-card"><button class="close" onclick="closeModal()">×</button><div class="eyebrow">The first Lea adventure</div><h2>Lea and the Flamingos of Albania</h2><p style="font-size:17px;color:#5d7178">A short, beautifully illustrated children's story about Albania, flamingos and protecting the places that animals call home.</p><p><strong>Planned format:</strong> 24–32 pages · ages 3–8 · Albanian + English</p><p>This is a prototype website, so the book and other products are currently shown as <strong>Coming Soon</strong>.</p><button class="btn btn-primary" onclick="closeModal()">Keep exploring</button></div></div>
+
+<script>
+function openModal(){document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()})
+function subscribe(e){e.preventDefault();document.getElementById('thanks').style.display='block';e.target.reset()}
+</script>
+</body>
+</html>
